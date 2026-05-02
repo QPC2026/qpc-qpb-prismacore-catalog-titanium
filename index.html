@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRISMA CORE | Sistemas de Recubrimiento Molecular</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        prisma: { dark: '#0B1120', navy: '#0F172A', cyan: '#06B6D4', teal: '#14B8A6', gold: '#F59E0B', slate: '#1E293B' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-light { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .text-glow { text-shadow: 0 0 40px rgba(6, 182, 212, 0.3); }
+        .hero-overlay { background: linear-gradient(135deg, rgba(11,17,32,0.92) 0%, rgba(15,23,42,0.75) 50%, rgba(11,17,32,0.88) 100%); }
+        .product-overlay { background: linear-gradient(to top, rgba(11,17,32,0.95) 0%, rgba(15,23,42,0.6) 60%, rgba(11,17,32,0.3) 100%); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .hex-bg { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' fill-opacity='0.03' fill='%2306B6D4'/%3E%3C/svg%3E"); }
+        .grain { position: relative; }
+        .grain::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1; }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-prisma-dark text-white font-sans antialiased overflow-x-hidden">
+
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-prisma-cyan to-prisma-teal flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <i class="fa-solid fa-atom text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-tight">PRISMA<span class="text-prisma-cyan">CORE</span></h1>
+                    <p class="text-[10px] text-gray-400 tracking-widest uppercase">Molecular Engineering</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#tecnologia" class="hover:text-prisma-cyan transition-colors">Tecnología</a>
+                <a href="#productos" class="hover:text-prisma-cyan transition-colors">Productos</a>
+                <a href="#especificaciones" class="hover:text-prisma-cyan transition-colors">Especificaciones</a>
+                <a href="#contacto" class="px-5 py-2 rounded-full bg-gradient-to-r from-prisma-cyan to-prisma-teal text-prisma-dark font-bold hover:shadow-lg hover:shadow-cyan-500/25 transition-all">Contactar</a>
+            </div>
+            <button class="md:hidden text-2xl text-gray-300" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/5 px-6 py-4 space-y-4">
+            <a href="#tecnologia" class="block text-gray-300 hover:text-prisma-cyan">Tecnología</a>
+            <a href="#productos" class="block text-gray-300 hover:text-prisma-cyan">Productos</a>
+            <a href="#especificaciones" class="block text-gray-300 hover:text-prisma-cyan">Especificaciones</a>
+            <a href="#contacto" class="block text-prisma-cyan font-bold">Contactar</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                 alt="Fachada moderna Caribe" 
+                 class="w-full h-full object-cover scale-105 animate-[pulse_10s_ease-in-out_infinite]">
+            <div class="hero-overlay absolute inset-0"></div>
+            <div class="absolute inset-0 hex-bg opacity-30"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-light text-prisma-cyan text-xs font-bold tracking-widest uppercase mb-8 reveal">
+                <span class="w-2 h-2 rounded-full bg-prisma-cyan animate-pulse"></span>
+                Fabricado en Margarita · Diseñado para el Caribe
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[0.95] mb-6 reveal text-glow">
+                NO ES PINTURA.<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-prisma-cyan via-white to-prisma-teal">ES BLINDAJE.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed reveal">
+                Sistemas de recubrimiento molecular que se fusionan con el sustrato. 
+                Nanotecnología, agentes de anclaje y protección biológica de última generación para resistir salitre, 
+                UV extremo y humedad tropical.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+                <a href="#productos" class="px-8 py-4 rounded-full bg-gradient-to-r from-prisma-cyan to-prisma-teal text-prisma-dark font-bold text-lg hover:shadow-xl hover:shadow-cyan-500/30 transition-all transform hover:-translate-y-1">
+                    Ver Productos <i class="fa-solid fa-arrow-down ml-2"></i>
+                </a>
+                <a href="https://wa.me/584123521113" target="_blank" class="px-8 py-4 rounded-full glass-light text-white font-bold text-lg hover:bg-white/10 transition-all border border-white/20">
+                    <i class="fa-brands fa-whatsapp mr-2 text-green-400"></i> Cotizar Ahora
+                </a>
+            </div>
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto reveal">
+                <div class="glass rounded-2xl p-4 text-center">
+                    <div class="text-3xl font-black text-prisma-cyan">5 Años</div>
+                    <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Garantía anti-salitre</div>
+                </div>
+                <div class="glass rounded-2xl p-4 text-center">
+                    <div class="text-3xl font-black text-prisma-teal">Alta</div>
+                    <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Concentración de polímeros activos</div>
+                </div>
+                <div class="glass rounded-2xl p-4 text-center">
+                    <div class="text-3xl font-black text-prisma-gold">24h</div>
+                    <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Protección total en 24 horas</div>
+                </div>
+                <div class="glass rounded-2xl p-4 text-center">
+                    <div class="text-3xl font-black text-white">0%</div>
+                    <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Formaldehído ni isotiazolinonas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECNOLOGÍA -->
+    <section id="tecnologia" class="relative py-24 grain">
+        <div class="absolute inset-0 bg-gradient-to-b from-prisma-dark via-prisma-navy to-prisma-dark"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">TECNOLOGÍA <span class="text-prisma-cyan">ACTIVE-BOND™</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Tres pilares moleculares que diferencian a Prisma Core de cualquier recubrimiento convencional.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group relative rounded-3xl overflow-hidden reveal">
+                    <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/40 to-prisma-dark"></div>
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-20 group-hover:opacity-30 transition-opacity duration-500"></div>
+                    <div class="relative p-8 h-full border border-white/10 rounded-3xl hover:border-prisma-cyan/50 transition-colors">
+                        <div class="w-14 h-14 rounded-2xl bg-prisma-cyan/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-microchip text-2xl text-prisma-cyan"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Densificación Molecular</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Matriz nanocerámica que sella los poros del sustrato a nivel molecular. Crea una barrera impenetrable contra sales, cloruros y humedad ascendente, prolongando la vida útil de la estructura.</p>
+                    </div>
+                </div>
+                <div class="group relative rounded-3xl overflow-hidden reveal">
+                    <div class="absolute inset-0 bg-gradient-to-br from-teal-900/40 to-prisma-dark"></div>
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-20 group-hover:opacity-30 transition-opacity duration-500"></div>
+                    <div class="relative p-8 h-full border border-white/10 rounded-3xl hover:border-prisma-teal/50 transition-colors">
+                        <div class="w-14 h-14 rounded-2xl bg-prisma-teal/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-link text-2xl text-prisma-teal"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Puente de Adherencia</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Agente de anclaje químico que une orgánico e inorgánico. No solo pega: se fusiona con el concreto, el bloque y el mortero creando un vínculo permanente que no se desprende con el tiempo ni con el movimiento estructural.</p>
+                    </div>
+                </div>
+                <div class="group relative rounded-3xl overflow-hidden reveal">
+                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/40 to-prisma-dark"></div>
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-20 group-hover:opacity-30 transition-opacity duration-500"></div>
+                    <div class="relative p-8 h-full border border-white/10 rounded-3xl hover:border-emerald-500/50 transition-colors">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-shield-virus text-2xl text-emerald-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Sistema sin Isotiazolinonas</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Protección biológica de última generación sin formaldehído ni isotiazolinonas. Eficaz contra bacterias, hongos y algas en climas tropicales extremos, cuidando la salud del aplicador y del habitante.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos" class="relative">
+
+        <!-- Producto 1: PRIMER (Sistema Impermeabilizante) -->
+        <div class="relative min-h-screen flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                     alt="Concreto estructural" 
+                     class="w-full h-full object-cover">
+                <div class="product-overlay absolute inset-0"></div>
+            </div>
+            <div class="relative z-10 max-w-7xl mx-auto px-6 py-24 w-full">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="reveal">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-bold uppercase tracking-wider mb-4">
+                            <i class="fa-solid fa-layer-group"></i> Sistema Impermeabilizante
+                        </div>
+                        <h2 class="text-5xl md:text-6xl font-black mb-4">PRIMER <span class="text-orange-400">MULTISUPERFICIE</span></h2>
+                        <p class="text-2xl text-gray-300 font-light mb-6">El anclaje perfecto para sistemas de impermeabilización.</p>
+                        <p class="text-gray-400 leading-relaxed mb-8">
+                            Fijador especializado para techos, losas, terrazas y superficies cementicias previo a la aplicación de membranas elastoméricas. 
+                            Penetra en el poro del concreto, sella polvo suelto y crea una interfaz química que garantiza la adherencia total del sistema impermeabilizante. 
+                            No es pintura: es la base molecular de tu protección.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-orange-400 font-bold text-lg">8-10 m²/L</div>
+                                <div class="text-xs text-gray-400">Rendimiento</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-orange-400 font-bold text-lg">1-2 h</div>
+                                <div class="text-xs text-gray-400">Secado al tacto</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-orange-400 font-bold text-lg">1 Capa</div>
+                                <div class="text-xs text-gray-400">Aplicación</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-orange-400 font-bold text-lg">Ext/Int</div>
+                                <div class="text-xs text-gray-400">Uso</div>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/584123521113?text=Hola,%20quiero%20cotizar%20Primer%20Multisuperficie" target="_blank" 
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-orange-500 text-white font-bold hover:bg-orange-600 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> Solicitar Cotización
+                        </a>
+                    </div>
+                    <div class="hidden lg:block reveal">
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-orange-500/20 rounded-full blur-3xl"></div>
+                            <div class="relative glass rounded-3xl p-8 border border-orange-500/20">
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-xs font-bold text-gray-400 uppercase">Ficha Técnica Resumida</span>
+                                    <span class="px-2 py-1 rounded bg-orange-500/20 text-orange-400 text-xs font-bold">IMPERMEABILIZACIÓN</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Base química</span>
+                                        <span class="text-white font-medium text-sm">Nanopolímero + Agente anclaje</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Viscosidad</span>
+                                        <span class="text-white font-medium text-sm">500-1500 cP</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">pH</span>
+                                        <span class="text-white font-medium text-sm">7.5 - 8.5</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Densidad</span>
+                                        <span class="text-white font-medium text-sm">1.15 ± 0.05 g/cm³</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Sólidos totales</span>
+                                        <span class="text-white font-medium text-sm">35 ± 2%</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2">
+                                        <span class="text-gray-400 text-sm">Biocida</span>
+                                        <span class="text-emerald-400 font-medium text-sm">Sistema sin isotiazolinonas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Producto 2: ANTIALCALINO (Pintura Arquitectónica) -->
+        <div class="relative min-h-screen flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                     alt="Pared arquitectónica" 
+                     class="w-full h-full object-cover">
+                <div class="product-overlay absolute inset-0"></div>
+            </div>
+            <div class="relative z-10 max-w-7xl mx-auto px-6 py-24 w-full">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1 hidden lg:block reveal">
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-rose-500/20 rounded-full blur-3xl"></div>
+                            <div class="relative glass rounded-3xl p-8 border border-rose-500/20">
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-xs font-bold text-gray-400 uppercase">Ficha Técnica Resumida</span>
+                                    <span class="px-2 py-1 rounded bg-rose-500/20 text-rose-400 text-xs font-bold">ARQUITECTURA</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Base química</span>
+                                        <span class="text-white font-medium text-sm">Nanopolímero + Bloqueador alcalino</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Función principal</span>
+                                        <span class="text-white font-medium text-sm">Bloqueo de alcalinidad</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">pH</span>
+                                        <span class="text-white font-medium text-sm">7.5 - 8.5</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Secado al tacto</span>
+                                        <span class="text-white font-medium text-sm">1-2 horas</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Rendimiento</span>
+                                        <span class="text-white font-medium text-sm">8-10 m²/L</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2">
+                                        <span class="text-gray-400 text-sm">Biocida</span>
+                                        <span class="text-emerald-400 font-medium text-sm">Sistema sin isotiazolinonas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2 reveal">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-400 text-xs font-bold uppercase tracking-wider mb-4">
+                            <i class="fa-solid fa-paint-roller"></i> Pintura Arquitectónica
+                        </div>
+                        <h2 class="text-5xl md:text-6xl font-black mb-4">ANTIALCALINO <span class="text-rose-400">PREMIUM</span></h2>
+                        <p class="text-2xl text-gray-300 font-light mb-6">La base que protege tu acabado final del concreto joven.</p>
+                        <p class="text-gray-400 leading-relaxed mb-8">
+                            Sellador especializado para superficies cementicias previo a la aplicación de pinturas arquitectónicas. 
+                            Bloquea la alcalinidad del concreto fresco, fija polvo suelto y evita que la humedad ascendente 
+                            destruya tu acabado decorativo. Indispensable para garantizar la durabilidad de tu inversión en pintura.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-rose-400 font-bold text-lg">8-10 m²/L</div>
+                                <div class="text-xs text-gray-400">Rendimiento</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-rose-400 font-bold text-lg">1-2 h</div>
+                                <div class="text-xs text-gray-400">Secado al tacto</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-rose-400 font-bold text-lg">1 Capa</div>
+                                <div class="text-xs text-gray-400">Aplicación</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-rose-400 font-bold text-lg">Int/Ext</div>
+                                <div class="text-xs text-gray-400">Uso</div>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/584123521113?text=Hola,%20quiero%20cotizar%20Antialcalino%20Premium" target="_blank" 
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-rose-500 text-white font-bold hover:bg-rose-600 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> Solicitar Cotización
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Producto 3: TITANIUM FLEX -->
+        <div class="relative min-h-screen flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                     alt="Techo y fachada exterior" 
+                     class="w-full h-full object-cover">
+                <div class="product-overlay absolute inset-0"></div>
+            </div>
+            <div class="relative z-10 max-w-7xl mx-auto px-6 py-24 w-full">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1 hidden lg:block reveal">
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-cyan-500/20 rounded-full blur-3xl"></div>
+                            <div class="relative glass rounded-3xl p-8 border border-cyan-500/20">
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-xs font-bold text-gray-400 uppercase">Ficha Técnica Resumida</span>
+                                    <span class="px-2 py-1 rounded bg-cyan-500/20 text-cyan-400 text-xs font-bold">ELASTOMÉRICO</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Alargamiento</span>
+                                        <span class="text-white font-medium text-sm">> 150% (ASTM D412)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Recuperación</span>
+                                        <span class="text-white font-medium text-sm">> 90% post-deformación</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Permeabilidad</span>
+                                        <span class="text-white font-medium text-sm">< 15 µ (SD)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Adherencia</span>
+                                        <span class="text-white font-medium text-sm">> 1.5 MPa (concreto)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Resistencia UV</span>
+                                        <span class="text-white font-medium text-sm">Pigmento rutilo + Nanocerámica</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2">
+                                        <span class="text-gray-400 text-sm">Colores</span>
+                                        <span class="text-white font-medium text-sm">Blanco + Carta de óxidos</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2 reveal">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-4">
+                            <i class="fa-solid fa-wind"></i> Impermeabilizante Elastomérico
+                        </div>
+                        <h2 class="text-5xl md:text-6xl font-black mb-4">TITANIUM <span class="text-cyan-400">FLEX</span></h2>
+                        <p class="text-2xl text-gray-300 font-light mb-6">Se mueve con tu estructura. No se agrieta.</p>
+                        <p class="text-gray-400 leading-relaxed mb-8">
+                            Membrana elastomérica de alta película diseñada para exteriores. 
+                            Absorbe movimientos estructurales, vibraciones térmicas y dilatación de techos de lámina 
+                            sin perder adherencia ni impermeabilidad. Ideal para techos, fachadas, jardineras y techos livianos. 
+                            También disponible en versión con <strong>aislante térmico a la radiación solar</strong>.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-cyan-400 font-bold text-lg">4-6 m²/L</div>
+                                <div class="text-xs text-gray-400">Rendimiento</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-cyan-400 font-bold text-lg">2 Capas</div>
+                                <div class="text-xs text-gray-400">Aplicación obligatoria</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-cyan-400 font-bold text-lg">>150%</div>
+                                <div class="text-xs text-gray-400">Elongación</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-cyan-400 font-bold text-lg">Exterior</div>
+                                <div class="text-xs text-gray-400">Techos, fachadas, lámina</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="https://wa.me/584123521113?text=Hola,%20quiero%20cotizar%20Titanium%20Flex" target="_blank" 
+                               class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-cyan-500 text-white font-bold hover:bg-cyan-600 transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i> Cotizar Titanium Flex
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Producto 4: TITANIUM HARD -->
+        <div class="relative min-h-screen flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                     alt="Terraza piscina transitable" 
+                     class="w-full h-full object-cover">
+                <div class="product-overlay absolute inset-0"></div>
+            </div>
+            <div class="relative z-10 max-w-7xl mx-auto px-6 py-24 w-full">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="reveal">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-wider mb-4">
+                            <i class="fa-solid fa-shield-halved"></i> Impermeabilizante HD
+                        </div>
+                        <h2 class="text-5xl md:text-6xl font-black mb-4">TITANIUM <span class="text-amber-400">HARD</span></h2>
+                        <p class="text-2xl text-gray-300 font-light mb-6">Blindaje estructural para tráfico pesado y climas extremos.</p>
+                        <p class="text-gray-400 leading-relaxed mb-8">
+                            Sistema impermeabilizante de alta eficiencia para acabado texturizado antideslizante. 
+                            Diseñado para terrazas transitables, estacionamientos, áreas de piscina y zonas industriales. 
+                            Resiste abrasión mecánica, grasas vehiculares y cloruros. Aplicación en capa gruesa de alta build.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-amber-400 font-bold text-lg">2-3 m²/L</div>
+                                <div class="text-xs text-gray-400">Rendimiento (capa gruesa)</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-amber-400 font-bold text-lg">1.0-2.0 mm</div>
+                                <div class="text-xs text-gray-400">Espesor por capa</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-amber-400 font-bold text-lg">Texturizado</div>
+                                <div class="text-xs text-gray-400">Acabado antideslizante</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-amber-400 font-bold text-lg">Piscinas</div>
+                                <div class="text-xs text-gray-400">Resiste cloruros</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="https://wa.me/584123521113?text=Hola,%20quiero%20cotizar%20Titanium%20Hard" target="_blank" 
+                               class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-amber-500 text-prisma-dark font-bold hover:bg-amber-600 transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i> Cotizar Titanium Hard
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block reveal">
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-amber-500/20 rounded-full blur-3xl"></div>
+                            <div class="relative glass rounded-3xl p-8 border border-amber-500/20">
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-xs font-bold text-gray-400 uppercase">Ficha Técnica Resumida</span>
+                                    <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 text-xs font-bold">HIGH BUILD</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Dureza Shore A</span>
+                                        <span class="text-white font-medium text-sm">> 75 (ASTM D2240)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Abrasión Taber</span>
+                                        <span class="text-white font-medium text-sm">< 150 mg pérdida</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Resistencia química</span>
+                                        <span class="text-white font-medium text-sm">NaCl, Cloro, Grasa</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Microesferas</span>
+                                        <span class="text-white font-medium text-sm">UNE-EN 1423 (1000-125 µm)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Impermeabilidad</span>
+                                        <span class="text-white font-medium text-sm">0% absorción (24h)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2">
+                                        <span class="text-gray-400 text-sm">Herramienta</span>
+                                        <span class="text-white font-medium text-sm">Llana dentada / Rodillo felpa</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Producto 5: PAINT ONE -->
+        <div class="relative min-h-screen flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                     alt="Interior moderno pintado" 
+                     class="w-full h-full object-cover">
+                <div class="product-overlay absolute inset-0"></div>
+            </div>
+            <div class="relative z-10 max-w-7xl mx-auto px-6 py-24 w-full">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1 hidden lg:block reveal">
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-emerald-500/20 rounded-full blur-3xl"></div>
+                            <div class="relative glass rounded-3xl p-8 border border-emerald-500/20">
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-xs font-bold text-gray-400 uppercase">Ficha Técnica Resumida</span>
+                                    <span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 text-xs font-bold">CLASE PLUS</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Opacidad</span>
+                                        <span class="text-white font-medium text-sm">> 98%</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Blancura</span>
+                                        <span class="text-white font-medium text-sm">Y > 92 (CIE)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Lavabilidad</span>
+                                        <span class="text-white font-medium text-sm">> 500 ciclos</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Secado al tacto</span>
+                                        <span class="text-white font-medium text-sm">30-45 min</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-gray-400 text-sm">Secado entre capas</span>
+                                        <span class="text-white font-medium text-sm">2-4 h</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2">
+                                        <span class="text-gray-400 text-sm">Acabado</span>
+                                        <span class="text-white font-medium text-sm">Mate / Semimate</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2 reveal">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
+                            <i class="fa-solid fa-paint-roller"></i> Pintura de Caucho Clase PLUS
+                        </div>
+                        <h2 class="text-5xl md:text-6xl font-black mb-4">PAINT <span class="text-emerald-400">ONE</span></h2>
+                        <p class="text-2xl text-gray-300 font-light mb-6">Auto lavable. Efecto loto. El escudo protector de tu pared.</p>
+                        <p class="text-gray-400 leading-relaxed mb-8">
+                            Pintura de caucho Clase PLUS, auto lavable con efecto loto. 
+                            Fórmula de alto sólidos para máxima protección y resistencia UV. 
+                            El verdadero escudo protector para su pared, muro o fachada. 
+                            Diseñada para cubrir más con menos, sin sacrificar lavabilidad ni durabilidad. 
+                            El producto de entrada a la familia Prisma Core, con el mismo ADN molecular de alto rendimiento y máxima durabilidad.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-emerald-400 font-bold text-lg">6-8 m²/L</div>
+                                <div class="text-xs text-gray-400">Rendimiento</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-emerald-400 font-bold text-lg">2 manos</div>
+                                <div class="text-xs text-gray-400">Aplicación</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-emerald-400 font-bold text-lg">Auto Lavable</div>
+                                <div class="text-xs text-gray-400">Efecto loto</div>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <div class="text-emerald-400 font-bold text-lg">Int/Ext</div>
+                                <div class="text-xs text-gray-400">Versátil</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="https://wa.me/584123521113?text=Hola,%20quiero%20cotizar%20Paint%20ONE" target="_blank" 
+                               class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-500 text-white font-bold hover:bg-emerald-600 transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i> Cotizar Paint ONE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABLA COMPARATIVA -->
+    <section id="especificaciones" class="relative py-24 grain">
+        <div class="absolute inset-0 bg-gradient-to-b from-prisma-dark via-prisma-navy to-prisma-dark"></div>
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">COMPARATIVA <span class="text-prisma-cyan">TÉCNICA</span></h2>
+                <p class="text-gray-400">Elige el producto según tu necesidad. Todos comparten el ADN molecular Prisma Core.</p>
+            </div>
+            <div class="overflow-x-auto reveal">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-white/10">
+                            <th class="py-4 px-4 text-gray-400 font-medium text-sm uppercase tracking-wider">Especificación</th>
+                            <th class="py-4 px-4 text-orange-400 font-bold text-sm uppercase">Primer</th>
+                            <th class="py-4 px-4 text-rose-400 font-bold text-sm uppercase">Antialcalino</th>
+                            <th class="py-4 px-4 text-cyan-400 font-bold text-sm uppercase">Titanium Flex</th>
+                            <th class="py-4 px-4 text-amber-400 font-bold text-sm uppercase">Titanium Hard</th>
+                            <th class="py-4 px-4 text-emerald-400 font-bold text-sm uppercase">Paint ONE</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 text-gray-300 font-medium">Tipo de producto</td>
+                            <td class="py-4 px-4 text-gray-400">Fijador impermeabilización</td>
+                            <td class="py-4 px-4 text-gray-400">Bloqueador alcalino</td>
+                            <td class="py-4 px-4 text-gray-400">Impermeabilizante elastomérico</td>
+                            <td class="py-4 px-4 text-gray-400">Impermeabilizante HD</td>
+                            <td class="py-4 px-4 text-gray-400">Pintura caucho Clase PLUS</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 text-gray-300 font-medium">Viscosidad (KU)</td>
+                            <td class="py-4 px-4 text-gray-400">60-70</td>
+                            <td class="py-4 px-4 text-gray-400">60-70</td>
+                            <td class="py-4 px-4 text-gray-400">85-95</td>
+                            <td class="py-4 px-4 text-gray-400">110-130</td>
+                            <td class="py-4 px-4 text-gray-400">80-90</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 text-gray-300 font-medium">Densidad (g/cm³)</td>
+                            <td class="py-4 px-4 text-gray-400">1.15</td>
+                            <td class="py-4 px-4 text-gray-400">1.15</td>
+                            <td class="py-4 px-4 text-gray-400">1.35</td>
+                            <td class="py-4 px-4 text-gray-400">1.45</td>
+                            <td class="py-4 px-4 text-gray-400">1.55</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 text-gray-300 font-medium">Secado al tacto</td>
+                            <td class="py-4 px-4 text-gray-400">1-2 h</td>
+                            <td class="py-4 px-4 text-gray-400">1-2 h</td>
+                            <td class="py-4 px-4 text-gray-400">2-3 h</td>
+                            <td class="py-4 px-4 text-gray-400">4-6 h</td>
+                            <td class="py-4 px-4 text-gray-400">30-45 min</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 text-gray-300 font-medium">Rendimiento</td>
+                            <td class="py-4 px-4 text-gray-400">8-10 m²/L</td>
+                            <td class="py-4 px-4 text-gray-400">8-10 m²/L</td>
+                            <td class="py-4 px-4 text-gray-400">4-6 m²/L</td>
+                            <td class="py-4 px-4 text-gray-400">2-3 m²/L</td>
+                            <td class="py-4 px-4 text-gray-400">6-8 m²/L</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 text-gray-300 font-medium">Capas</td>
+                            <td class="py-4 px-4 text-gray-400">1</td>
+                            <td class="py-4 px-4 text-gray-400">1</td>
+                            <td class="py-4 px-4 text-gray-400">2</td>
+                            <td class="py-4 px-4 text-gray-400">1-2</td>
+                            <td class="py-4 px-4 text-gray-400">2</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 text-gray-300 font-medium">Acabado</td>
+                            <td class="py-4 px-4 text-gray-400">Mate</td>
+                            <td class="py-4 px-4 text-gray-400">Mate</td>
+                            <td class="py-4 px-4 text-gray-400">Semimate</td>
+                            <td class="py-4 px-4 text-gray-400">Texturizado</td>
+                            <td class="py-4 px-4 text-gray-400">Mate/Semimate</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-4 text-gray-300 font-medium">Uso principal</td>
+                            <td class="py-4 px-4 text-gray-400">Techos, losas, terrazas</td>
+                            <td class="py-4 px-4 text-gray-400">Muros, fachadas, interiores</td>
+                            <td class="py-4 px-4 text-gray-400">Techos, fachadas, lámina</td>
+                            <td class="py-4 px-4 text-gray-400">Terrazas, piscinas, parking</td>
+                            <td class="py-4 px-4 text-gray-400">Paredes, muros, fachadas</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-4 text-gray-300 font-medium">Ambiental</td>
+                            <td class="py-4 px-4 text-emerald-400 font-medium" colspan="5">Sin formaldehído · Sin isotiazolinonas · Bajo VOC</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- VENTAJAS -->
+    <section class="relative py-24 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-prisma-navy to-prisma-dark"></div>
+        <div class="absolute inset-0 hex-bg opacity-20"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">EL CARIBE ES <span class="text-prisma-cyan">NUESTRO LABORATORIO</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">No formulamos en Madrid ni en Miami. Prisma Core nace en Margarita y se prueba bajo sol tropical, salitre y lluvia torrencial.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass rounded-2xl p-6 text-center hover:border-prisma-cyan/50 transition-all reveal">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-500/20 to-cyan-900/20 flex items-center justify-center mx-auto mb-4 border border-cyan-500/30">
+                        <i class="fa-solid fa-water text-2xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Anti-Salitre</h3>
+                    <p class="text-gray-400 text-sm">Barrera molecular contra cloruros y sulfatos. Garantía estructural en costas.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 text-center hover:border-emerald-500/50 transition-all reveal">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-500/20 to-emerald-900/20 flex items-center justify-center mx-auto mb-4 border border-emerald-500/30">
+                        <i class="fa-solid fa-virus-slash text-2xl text-emerald-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Anti-Hongo</h3>
+                    <p class="text-gray-400 text-sm">Sistema sin isotiazolinonas. Protege in-can y película seca en climas tropicales.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 text-center hover:border-amber-500/50 transition-all reveal">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500/20 to-amber-900/20 flex items-center justify-center mx-auto mb-4 border border-amber-500/30">
+                        <i class="fa-solid fa-arrows-left-right-to-line text-2xl text-amber-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Anti-Grieta</h3>
+                    <p class="text-gray-400 text-sm">Elastomería molecular que absorbe movimiento térmico sin perder adherencia.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 text-center hover:border-purple-500/50 transition-all reveal">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500/20 to-purple-900/20 flex items-center justify-center mx-auto mb-4 border border-purple-500/30">
+                        <i class="fa-solid fa-hand-holding-dollar text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Anti-Precio</h3>
+                    <p class="text-gray-400 text-sm">Producción local con tecnología de importación. Competimos con calidad, no con sobreprecio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / CONTACTO -->
+    <section id="contacto" class="relative py-24">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                 alt="Construcción" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-prisma-dark/90"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <div class="reveal">
+                <h2 class="text-4xl md:text-6xl font-black mb-6">¿LISTO PARA <span class="text-transparent bg-clip-text bg-gradient-to-r from-prisma-cyan to-prisma-teal">BLINDAR TU OBRA?</span></h2>
+                <p class="text-xl text-gray-300 mb-10">Distribuidores · Constructoras · Ferreterías · Aplicadores profesionales</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <a href="https://wa.me/584123521113" target="_blank" 
+                       class="px-8 py-4 rounded-full bg-green-500 text-white font-bold text-lg hover:bg-green-600 transition-all hover:shadow-lg hover:shadow-green-500/30 flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <div class="text-left">
+                            <div class="text-xs opacity-80">Escríbenos por</div>
+                            <div>WhatsApp</div>
+                        </div>
+                    </a>
+                    <a href="mailto:info@prismacore.com" 
+                       class="px-8 py-4 rounded-full glass-light text-white font-bold text-lg hover:bg-white/10 transition-all border border-white/20 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-envelope text-xl text-prisma-cyan"></i>
+                        <div class="text-left">
+                            <div class="text-xs opacity-80">Envíanos un</div>
+                            <div>Correo</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="glass rounded-2xl p-6 inline-block">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-12 h-12 rounded-full bg-prisma-cyan/20 flex items-center justify-center">
+                            <i class="fa-solid fa-location-dot text-prisma-cyan"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold">Isla de Margarita, Venezuela</div>
+                            <div class="text-sm text-gray-400">Producción local · Distribución Caribe</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 bg-prisma-dark py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded bg-gradient-to-br from-prisma-cyan to-prisma-teal flex items-center justify-center">
+                        <i class="fa-solid fa-atom text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm">PRISMA<span class="text-prisma-cyan">CORE</span></div>
+                        <div class="text-[10px] text-gray-500">Molecular Engineering Systems</div>
+                    </div>
+                </div>
+                <div class="text-gray-500 text-sm text-center md:text-right">
+                    <p>© 2026 QPC & QPB Prisma Core. Todos los derechos reservados.</p>
+                    <p class="text-xs mt-1">Formulado en Margarita · Probado en el Caribe</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.style.background = 'rgba(11, 17, 32, 0.9)';
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.style.background = 'rgba(15, 23, 42, 0.75)';
+            }
+        });
+    </script>
+</body>
+</html>
